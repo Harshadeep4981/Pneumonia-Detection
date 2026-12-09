@@ -1,5 +1,6 @@
-torch>=2.2
-torchvision>=0.17
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
+torchvision==0.22.1+cpu
 medmnist>=3.0
 streamlit>=1.35
 scikit-learn>=1.4

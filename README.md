@@ -28,21 +28,21 @@ flowchart LR
 ## Setup and use (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python train.py --smoke-test
-python train.py
-python evaluate.py
-streamlit run app.py
+& 'C:\Users\harsh\AppData\Local\Programs\Python\Python311\python.exe' -m venv 'C:\Users\harsh\venvs\pneumonia'
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' -m pip install --upgrade pip setuptools wheel
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' -m pip install -r requirements.txt
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' train.py --smoke-test
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' train.py --epochs 5
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' evaluate.py
+& 'C:\Users\harsh\venvs\pneumonia\Scripts\python.exe' -m streamlit run app.py --server.port 8501
 ```
 
-The dashboard is served at http://localhost:8501. PyTorch selects CUDA if available and otherwise CPU. Data downloads under `data/`, weights are saved under `models/`, and actual metric JSON, report and figures are written to `results/`. The Streamlit app caches model loading and never trains at startup. To regenerate metrics, run `python evaluate.py` after training.
+The dashboard is served at http://localhost:8501. The verified interpreter is `C:\Users\harsh\venvs\pneumonia\Scripts\python.exe`; `.vscode/settings.json` selects it for this workspace. This environment uses PyTorch CPU wheels. Data is stored under `data/`, weights at `models/best_model.pth`, and metric JSON, report and figures under `results/`. The Streamlit app caches model loading and never trains at startup. To regenerate metrics, run `evaluate.py` with the same interpreter after training.
 
 ## Results
 
-No metrics are prefilled or invented. The actual run writes accuracy, precision, recall/sensitivity, specificity, F1, ROC-AUC and confusion matrix to `results/metrics.json`, with per-class details in `results/classification_report.txt`. Learning curves, ROC, confusion matrix, predictions, sample dataset images and Grad-CAM examples are also generated there. See `docs/project_report.md` for discussion.
+On the fixed-seed five-epoch CPU run, the independent 624-image test split yielded accuracy **89.26%**, precision **88.00%**, recall/sensitivity **95.90%**, specificity **78.21%**, F1 **91.78%**, and ROC-AUC **0.9605**. Confusion matrix (actual rows Normal, Pneumonia; predicted columns Normal, Pneumonia): `[[183, 51], [16, 374]]`. These are observed results for this run and split, not evidence of clinical readiness. Full metrics are in `results/metrics.json`; per-class details are in `results/classification_report.txt`. Learning curves, ROC, confusion matrix, predictions, dataset samples and gradient-derived Grad-CAM examples are also in `results/`. See `docs/project_report.md` for discussion.
 
 ## Limitations and future work
 

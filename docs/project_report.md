@@ -37,7 +37,7 @@ Python and PyTorch implement training and inference; MedMNIST downloads the data
 
 ## Results and discussion
 
-Results must be filled from the real execution artifacts. Run `python evaluate.py` after training. The command writes test accuracy, precision, recall/sensitivity, specificity, F1 and ROC-AUC to `results/metrics.json`, a per-class report to `results/classification_report.txt`, and the confusion matrix, ROC curve, learning curves, examples and Grad-CAM panels to `results/`. These values describe this split and run only; they do not establish clinical performance. Until those files exist, results are **not yet measured**.
+The fixed-seed, five-epoch CPU run selected the checkpoint with validation loss 0.1189 and validation accuracy 0.9466. On the untouched 624-image test partition, accuracy was 0.8926, precision 0.8800, recall/sensitivity 0.9590, specificity 0.7821, F1 0.9178, and ROC-AUC 0.9605. The confusion matrix was `[[183, 51], [16, 374]]` with Normal as the first class and Pneumonia as the second. The report shows Normal precision 0.9196, recall 0.7821, F1 0.8453 (234 images), and Pneumonia precision 0.8800, recall 0.9590, F1 0.9178 (390 images). Results and figures are saved to `results/`. This single dataset split and training run does not establish clinical performance; sensitivity for Pneumonia is higher than specificity, so Normal false positives are a notable error mode.
 
 ## Conclusion
 
